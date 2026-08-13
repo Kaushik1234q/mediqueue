@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MediQueue</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- =========================
+         MAIN CARD PAGE
+    ========================== -->
+
+    <main class="app" id="cardPage">
+
+        <!-- LEFT CONTROLS -->
+
+        <div class="controls">
+
+            <button
+                class="control-btn add-btn"
+                id="addNote">
+                +
+            </button>
+
+            <button
+                class="control-btn"
+                id="upbtn">
+                ↑
+            </button>
+
+            <button
+                class="control-btn"
+                id="downbtn">
+                ↓
+            </button>
+
+        </div>
+
+
+        <!-- =========================
+             TITLE
+        ========================== -->
+
+        <div class="app-title">
+
+            <h1>MediQueue</h1>
+
+            <p>Clinic Appointment Manager</p>
+
+        </div>
+
+
+        <!-- =========================
+             STATUS FILTERS
+        ========================== -->
+
+        <div class="category-indicators">
+
+            <div class="indicator-box">
+
+                <span
+                    class="indicator waiting"
+                    data-status="waiting">
+                </span>
+
+                <span>Waiting</span>
+
+            </div>
+
+
+            <div class="indicator-box">
+
+                <span
+                    class="indicator confirmed"
+                    data-status="confirmed">
+                </span>
+
+                <span>Confirmed</span>
+
+            </div>
+
+
+            <div class="indicator-box">
+
+                <span
+                    class="indicator consultation"
+                    data-status="consultation">
+                </span>
+
+                <span>In Consultation</span>
+
+            </div>
+
+
+            <div class="indicator-box">
+
+                <span
+                    class="indicator completed"
+                    data-status="completed">
+                </span>
+
+                <span>Completed</span>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             APPOINTMENT CARDS
+        ========================== -->
+
+        <div
+            class="notes-container"
+            id="notesContainer">
+        </div>
+
+    </main>
+
+
+
+    <!-- =========================
+         APPOINTMENT FORM
+    ========================== -->
+
+    <div
+        class="modal"
+        id="noteModal">
+
+        <form
+            class="form-box"
+            id="noteForm">
+
+            <h2>New Appointment</h2>
+
+
+            <!-- PATIENT NAME -->
+
+            <div class="form-group">
+
+                <label for="patientName">
+                    Patient Name
+                </label>
+
+                <input
+                    required
+                    type="text"
+                    id="patientName"
+                    placeholder="Enter patient name">
+
+            </div>
+
+
+            <!-- PHONE -->
+
+            <div class="form-group">
+
+                <label for="phone">
+                    Phone Number
+                </label>
+
+                <input
+                    required
+                    type="tel"
+                    id="phone"
+                    placeholder="Enter phone number">
+
+            </div>
+
+
+            <!-- DOCTOR -->
+
+            <div class="form-group">
+
+                <label for="doctor">
+                    Doctor
+                </label>
+
+                <select
+                    required
+                    id="doctor">
+
+                    <option value="">
+                        Select Doctor
+                    </option>
+
+                    <option value="Dr. Priya Sharma">
+                        Dr. Priya Sharma
+                    </option>
+
+                    <option value="Dr. Amit Kumar">
+                        Dr. Amit Kumar
+                    </option>
+
+                    <option value="Dr. Neha Gupta">
+                        Dr. Neha Gupta
+                    </option>
+
+                    <option value="Dr. Rahul Sen">
+                        Dr. Rahul Sen
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- DATE -->
+
+            <div class="form-group">
+
+                <label for="appointmentDate">
+                    Appointment Date
+                </label>
+
+                <input
+                    required
+                    type="date"
+                    id="appointmentDate">
+
+            </div>
+
+
+            <!-- TIME -->
+
+            <div class="form-group">
+
+                <label for="appointmentTime">
+                    Appointment Time
+                </label>
+
+                <input
+                    required
+                    type="time"
+                    id="appointmentTime">
+
+            </div>
+
+
+            <!-- REASON -->
+
+            <div class="form-group">
+
+                <label for="reason">
+                    Reason for Visit
+                </label>
+
+                <input
+                    required
+                    type="text"
+                    id="reason"
+                    placeholder="e.g. Fever and headache">
+
+            </div>
+
+
+            <!-- PRIORITY -->
+
+            <div class="form-group">
+
+                <label>
+                    Priority
+                </label>
+
+                <div class="categories">
+
+                    <label class="category normal">
+
+                        <input
+                            type="radio"
+                            name="priority"
+                            value="normal"
+                            checked>
+
+                        <span>
+                            Normal
+                        </span>
+
+                    </label>
+
+
+                    <label class="category urgent">
+
+                        <input
+                            type="radio"
+                            name="priority"
+                            value="urgent">
+
+                        <span>
+                            Urgent
+                        </span>
+
+                    </label>
+
+                </div>
+
+            </div>
+
+
+            <!-- CREATE -->
+
+            <button
+                type="submit"
+                class="create-btn">
+
+                Book Appointment
+
+            </button>
+
+
+            <!-- CLOSE -->
+
+            <button
+                type="button"
+                class="close-btn"
+                id="closeNote">
+
+                Close
+
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
